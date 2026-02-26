@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Studio Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="ambient-background"></div>
+    <div class="container">
+        <header>
+            <h1>ArtFlow <span>PRO</span></h1>
+            <p>Advanced Neural & Algorithmic Image Synthesis</p>
+        </header>
+
+        <main>
+            <form id="upload-form" enctype="multipart/form-data">
+                
+                <div class="app-grid">
+                    <div class="control-panel">
+                        <div class="upload-section">
+                            <label for="image-upload" class="upload-label" id="drop-zone">
+                                <img id="live-preview" class="hidden" src="" alt="Live Preview">
+                                <div class="upload-placeholder" id="upload-placeholder">
+                                    <span class="icon">⇪</span>
+                                    <span>Upload High-Res Photo</span>
+                                </div>
+                                <input type="file" id="image-upload" name="image" accept="image/*" required>
+                            </label>
+                        </div>
+
+                        <div class="pro-settings">
+                            <h3>Advanced Controls</h3>
+                            
+                            <div class="setting-group">
+                                <label for="intensity-slider">Style Intensity: <span id="intensity-val">100%</span></label>
+                                <input type="range" id="intensity-slider" name="intensity" min="0" max="1" step="0.05" value="1">
+                            </div>
+
+                            <div class="setting-group toggle-group">
+                                <label for="color-toggle">Preserve Original Colors</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="color-toggle" name="keep_color" value="true">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="style-panel">
+                        <h3>Neural Models (AI)</h3>
+                        <div class="style-grid">
+                            <label class="style-card"><input type="radio" name="style" value="mosaic" checked><div class="sc-content">Mosaic</div></label>
+                            <label class="style-card"><input type="radio" name="style" value="candy"><div class="sc-content">Candy</div></label>
+                            <label class="style-card"><input type="radio" name="style" value="rain_princess"><div class="sc-content">Rain</div></label>
+                            <label class="style-card"><input type="radio" name="style" value="udnie"><div class="sc-content">Udnie</div></label>
+                            <label class="style-card"><input type="radio" name="style" value="pointilism"><div class="sc-content">Pointilism</div></label>
+                        </div>
+
+                        <h3 style="margin-top: 1.5rem;">Algorithmic Filters</h3>
+                        <div class="style-grid">
+                            <label class="style-card"><input type="radio" name="style" value="pencil"><div class="sc-content">Pencil</div></label>
+                            <label class="style-card"><input type="radio" name="style" value="watercolor"><div class="sc-content">Aquarelle</div></label>
+                            <label class="style-card"><input type="radio" name="style" value="cartoon"><div class="sc-content">Cel-Shade</div></label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="generate-btn">Synthesize Artwork</button>
+            </form>
+
+            <div id="loading" class="hidden">
+                <div class="loader"></div>
+                <p>Synthesizing... this requires heavy computation.</p>
+            </div>
+
+            <div id="gallery" class="hidden">
+                <div class="result-showcase">
+                    <img id="stylized-img" src="" alt="Stylized Masterpiece">
+                    <div class="gallery-actions">
+                        <a id="download-btn" href="#" download="ArtFlow_Pro.jpg">Download Ultra-Res</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
